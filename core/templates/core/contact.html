@@ -1,0 +1,124 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}اتصل بنا - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header" style="background-image: linear-gradient(rgba(26,42,74,0.85), rgba(26,42,74,0.85)), url('https://igcco.net/wp-content/uploads/2023/11/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%89.jpeg') center/cover no-repeat;">
+    <div class="container">
+        <h1>اتصل بنا</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">الرئيسية</a></li>
+                <li class="breadcrumb-item active">اتصل بنا</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="contact-form-wrapper">
+                    <h3>طرق التواصل</h3>
+                    <p style="color:#666; margin-bottom:25px;">يمكنك التواصل معنا من خلال ملئ النموذج التالي</p>
+                    
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">الاسم <span style="color:red;">*</span></label>
+                            <input type="text" name="name" class="form-control" placeholder="الاسم" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">البريد الالكتروني <span style="color:red;">*</span></label>
+                            <input type="email" name="email" class="form-control" placeholder="البريد الالكتروني" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">عنوان الرسالة <span style="color:red;">*</span></label>
+                            <input type="text" name="subject" class="form-control" placeholder="عنوان الرسالة" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رسالتك <span style="color:red;">*</span></label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="رسالتك" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">ارسال</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-lg-5">
+                <div class="contact-info-box">
+                    <h3>معلومات التواصل</h3>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <strong>العنوان</strong>
+                            <a href="https://maps.app.goo.gl/MtVCL4smHYVuqBzD6" target="_blank">{{ settings.address }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-text">
+                            <strong>الجوال</strong>
+                            <a href="tel:{{ settings.phone1 }}">{{ settings.phone1 }}</a>
+                            {% if settings.phone2 %}
+                            <a href="tel:{{ settings.phone2 }}">{{ settings.phone2 }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <strong>البريد الإلكتروني</strong>
+                            <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info-text">
+                            <strong>واتساب</strong>
+                            <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank">{{ settings.whatsapp_number }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Google Map -->
+        {% if settings.map_iframe %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div style="border-radius:10px; overflow:hidden; box-shadow: var(--card-shadow);">
+                    {{ settings.map_iframe|safe }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div style="border-radius:10px; overflow:hidden; box-shadow: var(--card-shadow);">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.2!2d46.6!3d24.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzAwLjAiTiA0NsKwMzYnMDAuMCJF!5e0!3m2!1sar!2ssa!4v1234567890"
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

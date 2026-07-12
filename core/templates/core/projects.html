@@ -1,0 +1,100 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}مشاريع الشركة - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header" style="background-image: linear-gradient(rgba(26,42,74,0.85), rgba(26,42,74,0.85)), url('https://igcco.net/wp-content/uploads/2024/03/%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%89-1.jpg') center/cover no-repeat;">
+    <div class="container">
+        <h1>مشاريع الشركة</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">الرئيسية</a></li>
+                <li class="breadcrumb-item active">مشاريع الشركة</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ===== PROJECTS GRID ===== -->
+<section style="padding: 80px 0; background: var(--bg-light);">
+    <div class="container">
+        <div class="row">
+            {% if projects %}
+                {% for project in projects %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>{{ project.title }}</h4>
+                            <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : {{ project.location }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <!-- Sample projects when no data -->
+            {% with sample_projects='' %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/11/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%89.jpeg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مشروع صيانة ونظافة المبانى والمرافق والمنشأت م2 / امانة منطقة نجران</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : نجران</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/11/pl_15_1.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مشروع درء ألأخطار السيول وتصريف مياه الامطار للأمانة العامة والبلديات التابعة</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : نجران</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2022/11/%D8%B3%D9%8A%D9%88%D9%84%D9%88.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>درء أخطار السيول وتصريف مياه الأمطار للأمانة والبلديات التابعة</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : جازان</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2024/04/WhatsApp-Image-2024-04-18-at-11.56.03-AM.jpeg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مشروع توسعة القاع بالقنفذه/ الشركة الوطنية للاسكان</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : القنفذه</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/12/2023-12-05_131042-Copy.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مدرسة المضايا نموذج 15/5 ابتدائي متوسط مقاوم للزلازل + ملعب رياضي</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : جازان</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2022/11/20130320_101805-scaled.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مدرسة ابتدائية الجيانية بنين نموذج 12/23 مقاوم للزلازل</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : جازان</span>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

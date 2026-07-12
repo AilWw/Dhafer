@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}التوظيف - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header" style="background-image: linear-gradient(rgba(26,42,74,0.85), rgba(26,42,74,0.85)), url('https://igcco.net/wp-content/uploads/2023/11/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%89.jpeg') center/cover no-repeat;">
+    <div class="container">
+        <h1>التوظيف</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">الرئيسية</a></li>
+                <li class="breadcrumb-item active">التوظيف</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ===== JOBS FORM ===== -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mx-auto">
+                <div class="contact-form-wrapper">
+                    <h3>لماذا تنضم الينا ؟</h3>
+                    <p style="color:#666; margin-bottom:30px;">يمكنك الإنضمام الي فريقنا من خلال ملئ النموذج التالي وسنتواصل معك في أقرب وقت.</p>
+                    
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الاسم <span style="color:red;">*</span></label>
+                                <input type="text" name="name" class="form-control" placeholder="الاسم" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">البريد الالكتروني <span style="color:red;">*</span></label>
+                                <input type="email" name="email" class="form-control" placeholder="البريد الالكتروني" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الجوال <span style="color:red;">*</span></label>
+                            <input type="text" name="phone" class="form-control" placeholder="الجوال" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رفع السيرة الذاتية</label>
+                            <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx">
+                            <small class="text-muted">صيغ مقبولة: PDF, DOC, DOCX</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">عنوان الرسالة <span style="color:red;">*</span></label>
+                            <input type="text" name="subject" class="form-control" placeholder="عنوان الرسالة" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رسالتك <span style="color:red;">*</span></label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="رسالتك" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">ارسال</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

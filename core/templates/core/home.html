@@ -1,0 +1,238 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ settings.site_name }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SLIDER ===== -->
+<section class="hero-slider">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            {% if sliders %}
+                {% for slider in sliders %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="{{ slider.image.url }}" alt="شريحة {{ forloop.counter }}">
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="carousel-item active">
+                <img src="{% static 'img/slider-default.jpg' %}" alt="شركة ظافر ذيب  اليامي للمقاولات" onerror="this.src='https://via.placeholder.com/1920x500/1a2a4a/ffffff?text=IGC+General+Contracting'">
+            </div>
+            {% endif %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="about-img">
+                    <img src="https://igcco.net/wp-content/uploads/2023/11/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%89.jpeg" 
+                         alt="شركة اي جي سي للمقاولات"
+                         onerror="this.src='https://via.placeholder.com/500x400/1a2a4a/ffffff?text=IGC'">
+                    <div class="experience-badge">
+                        <div class="number">{{ settings.years_of_experience }}+</div>
+                        <div class="text">سنوات خبرة</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 pe-lg-5">
+                <div class="about-content">
+                    <span class="subtitle" style="color: var(--secondary-color); font-size:13px; font-weight:700; letter-spacing:2px; display:block; margin-bottom:10px;">من نحن</span>
+                    <h2>{{ settings.about_title }}</h2>
+                    <p>{{ settings.about_text|default:"شركة ظافر ذيب اليامي للمقاولات، إحدى الشركات الرائدة في مجال المقاولات العامة في المملكة العربية السعودية، تأسست الشركة على أسس قوية من الاحترافية والجودة والتميز في الأداء..." }}</p>
+                    
+                    <div class="vision-mission">
+                        <div class="vm-card">
+                            <h4><i class="fas fa-eye me-2" style="color:var(--secondary-color);"></i>رؤيتنا</h4>
+                            <p>{{ settings.vision_text|default:"نتطلع إلى تحقيق مكانة رائدة محليًا وعالميًا في مجال المقاولات العامة، من خلال تقديم حلول مبتكرة ومستدامة." }}</p>
+                        </div>
+                        <div class="vm-card">
+                            <h4><i class="fas fa-bullseye me-2" style="color:var(--secondary-color);"></i>رسالتنا</h4>
+                            <p>{{ settings.mission_text|default:"نسعى إلى تحقيق رضا العملاء وكسب رضاهم وثقتهم وتحقيق اهدافهم وتلبية تطلعاتهم." }}</p>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'about' %}" class="btn-primary-custom">إقرء المزيد</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MANAGER SECTION ===== -->
+<section class="manager-section">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-lg-7">
+                <h2>كلمة السيد رئيس مجلس الادارة</h2>
+                <p>{{ settings.manager_word|default:"إنّ التحوّلات الاجتماعية والاقتصادية التي تشهدها المملكة العربية السعودية في إطار رؤية 2030 تحدث نموًّا استثنائيًا في كافّة القطاعات وإيمانًا منا بدورنا في المساهمة في النهضة العمرانية التي تشهدها المملكة..." }}</p>
+                <a href="{% url 'about' %}" class="btn-primary-custom mt-3">إقرء المزيد</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROJECTS SECTION ===== -->
+<section class="projects-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>مشاريع الشركة</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="row">
+            {% if projects %}
+                {% for project in projects %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card">
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                        <div class="project-overlay">
+                            <h4>{{ project.title }}</h4>
+                            <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : {{ project.location }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <!-- Sample projects when no data -->
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/11/%D8%B5%D9%8A%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%89.jpeg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مشروع صيانة ونظافة المبانى والمرافق والمنشأت م2 / امانة منطقة نجران</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : نجران</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/11/pl_15_1.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>مشروع درء ألأخطار السيول وتصريف مياه الامطار</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : نجران</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="project-card">
+                    <img src="https://igcco.net/wp-content/uploads/2022/11/%D8%B3%D9%8A%D9%88%D9%84%D9%88.jpg" alt="مشروع">
+                    <div class="project-overlay">
+                        <h4>درء أخطار السيول وتصريف مياه الأمطار للأمانة والبلديات التابعة</h4>
+                        <span class="location"><i class="fas fa-map-marker-alt me-1"></i>الموقع : جازان</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'projects' %}" class="btn-primary-custom">عرض جميع المشاريع</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEWS SECTION ===== -->
+{% if news %}
+<section class="news-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>آخر الأخبار</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="row">
+            {% for item in news %}
+            <div class="col-lg-4 col-md-6">
+                <div class="news-card">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                    <div class="news-body">
+                        <p class="date"><i class="far fa-calendar me-1"></i>{{ item.date_added|date:"Y/m/d" }}</p>
+                        <h4>{{ item.title }}</h4>
+                        <a href="{% url 'news' %}" class="btn-more">المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact-section" style="background: var(--bg-light);">
+    <div class="container">
+        <div class="section-title">
+            <h2>تواصل معنا</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="contact-form-wrapper">
+                    <h3>أرسل رسالتك</h3>
+                    <form method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الاسم</label>
+                                <input type="text" name="name" class="form-control" placeholder="الاسم" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">البريد الالكتروني</label>
+                                <input type="email" name="email" class="form-control" placeholder="البريد الالكتروني" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">عنوان الرسالة</label>
+                            <input type="text" name="subject" class="form-control" placeholder="عنوان الرسالة" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رسالتك</label>
+                            <textarea name="message" class="form-control" rows="5" placeholder="رسالتك" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">ارسال</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="contact-info-box">
+                    <h3>معلومات التواصل</h3>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text">
+                            <strong>العنوان</strong>
+                            <a href="#">{{ settings.address }}</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-text">
+                            <strong>الجوال</strong>
+                            <a href="tel:{{ settings.phone1 }}">{{ settings.phone1 }}</a>
+                            {% if settings.phone2 %}
+                            <a href="tel:{{ settings.phone2 }}">{{ settings.phone2 }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-text">
+                            <strong>البريد الإلكتروني</strong>
+                            <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

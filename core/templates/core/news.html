@@ -1,0 +1,78 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}الأخبار - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header" style="background-image: linear-gradient(rgba(26,42,74,0.85), rgba(26,42,74,0.85)), url('https://igcco.net/wp-content/uploads/2023/10/%D8%AA%D9%83%D8%B1%D9%8A%D9%85-5.jpg') center/cover no-repeat;">
+    <div class="container">
+        <h1>الأخبار</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">الرئيسية</a></li>
+                <li class="breadcrumb-item active">الأخبار</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ===== NEWS GRID ===== -->
+<section style="padding: 80px 0; background: var(--bg-light);">
+    <div class="container">
+        <div class="row">
+            {% if news %}
+                {% for item in news %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="news-card">
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+                        <div class="news-body">
+                            <p class="date"><i class="far fa-calendar me-1"></i>{{ item.date_added|date:"Y/m/d" }}</p>
+                            <h4>{{ item.title }}</h4>
+                            {% if item.content %}
+                            <p style="color:#666; font-size:14px; line-height:1.7;">{{ item.content|truncatewords:20 }}</p>
+                            {% endif %}
+                            <a href="#" class="btn-more">المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <!-- Sample news when no data -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="news-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/10/%D8%AA%D9%83%D8%B1%D9%8A%D9%85-5.jpg" alt="خبر">
+                    <div class="news-body">
+                        <p class="date"><i class="far fa-calendar me-1"></i>2024/01/01</p>
+                        <h4>تكريم السيد رئيس مجلس الإدارة بدولة الامارات العربية المتحدة</h4>
+                        <a href="#" class="btn-more">المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="news-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/10/%D8%AA%D9%83%D8%B1%D9%8A%D9%85-5.jpg" alt="خبر">
+                    <div class="news-body">
+                        <p class="date"><i class="far fa-calendar me-1"></i>2024/01/01</p>
+                        <h4>خطاب شكر وتقدير من الامير مشعل بن عبد الله بن عبد العزيز لمجموعة بن شتران</h4>
+                        <a href="#" class="btn-more">المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="news-card">
+                    <img src="https://igcco.net/wp-content/uploads/2023/12/2024-01-23_085409.jpg" alt="خبر">
+                    <div class="news-body">
+                        <p class="date"><i class="far fa-calendar me-1"></i>2024/01/01</p>
+                        <h4>تكريم امير منطقة نجران لرئيس مجلس إدارة الشركة على جهوده</h4>
+                        <a href="#" class="btn-more">المزيد <i class="fas fa-arrow-left ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
